@@ -1,0 +1,89 @@
+<svg viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#3B5BA5"/>
+    </marker>
+    <linearGradient id="boxGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF1FB"/>
+      <stop offset="100%" stop-color="#D3E2F7"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="480" fill="#FFFFFF"/>
+
+  <text x="500" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2A4A">
+    Bellman-Ford Flight Planner — Architecture Flow
+  </text>
+
+  <!-- Row 1 boxes -->
+  <g font-size="14" fill="#1E2A4A">
+    <!-- Box 1: CSV Dataset -->
+    <rect x="30" y="90" width="150" height="90" rx="12" fill="url(#boxGrad)" stroke="#3B5BA5" stroke-width="1.5"/>
+    <text x="105" y="125" text-anchor="middle" font-weight="600">Raw CSV</text>
+    <text x="105" y="145" text-anchor="middle">Flights in India</text>
+    <text x="105" y="163" text-anchor="middle" font-size="11" fill="#4A5A7A">(Kaggle Dataset)</text>
+
+    <!-- Box 2: Data Loader -->
+    <rect x="230" y="90" width="150" height="90" rx="12" fill="url(#boxGrad)" stroke="#3B5BA5" stroke-width="1.5"/>
+    <text x="305" y="120" text-anchor="middle" font-weight="600">Data Loader</text>
+    <text x="305" y="140" text-anchor="middle" font-size="11" fill="#4A5A7A">Cleans &amp; converts</text>
+    <text x="305" y="156" text-anchor="middle" font-size="11" fill="#4A5A7A">price, duration, dates</text>
+
+    <!-- Box 3: Graph Builder -->
+    <rect x="430" y="90" width="150" height="90" rx="12" fill="url(#boxGrad)" stroke="#3B5BA5" stroke-width="1.5"/>
+    <text x="505" y="120" text-anchor="middle" font-weight="600">Graph Builder</text>
+    <text x="505" y="140" text-anchor="middle" font-size="11" fill="#4A5A7A">Airports = Nodes</text>
+    <text x="505" y="156" text-anchor="middle" font-size="11" fill="#4A5A7A">Flights = Edges</text>
+
+    <!-- Box 4: Bellman-Ford -->
+    <rect x="630" y="90" width="160" height="90" rx="12" fill="#FFE9CC" stroke="#C97A2B" stroke-width="1.5"/>
+    <text x="710" y="118" text-anchor="middle" font-weight="700" fill="#7A4A12">Bellman-Ford</text>
+    <text x="710" y="138" text-anchor="middle" font-size="11" fill="#7A4A12">Optimize: Price</text>
+    <text x="710" y="154" text-anchor="middle" font-size="11" fill="#7A4A12">Optimize: Duration</text>
+
+    <!-- Box 5: Route Analyzer -->
+    <rect x="820" y="90" width="150" height="90" rx="12" fill="url(#boxGrad)" stroke="#3B5BA5" stroke-width="1.5"/>
+    <text x="895" y="120" text-anchor="middle" font-weight="600">Route Analyzer</text>
+    <text x="895" y="140" text-anchor="middle" font-size="11" fill="#4A5A7A">Cheapest / Fastest</text>
+    <text x="895" y="156" text-anchor="middle" font-size="11" fill="#4A5A7A">Direct / Indirect</text>
+  </g>
+
+  <!-- Arrows row 1 -->
+  <line x1="180" y1="135" x2="228" y2="135" stroke="#3B5BA5" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="380" y1="135" x2="428" y2="135" stroke="#3B5BA5" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="580" y1="135" x2="628" y2="135" stroke="#3B5BA5" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="790" y1="135" x2="818" y2="135" stroke="#3B5BA5" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Down arrow to CLI -->
+  <line x1="895" y1="180" x2="895" y2="230" stroke="#3B5BA5" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- CLI box -->
+  <rect x="770" y="240" width="200" height="80" rx="12" fill="#DFF3E3" stroke="#2E8B4F" stroke-width="1.5"/>
+  <text x="870" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#1D5C34">main.py (CLI)</text>
+  <text x="870" y="290" text-anchor="middle" font-size="11" fill="#1D5C34">User enters source</text>
+  <text x="870" y="305" text-anchor="middle" font-size="11" fill="#1D5C34">and destination</text>
+
+  <!-- Arrow CLI to Output -->
+  <line x1="870" y1="320" x2="870" y2="370" stroke="#3B5BA5" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Output box -->
+  <rect x="620" y="380" width="350" height="80" rx="12" fill="#F4E9FF" stroke="#7C3FC9" stroke-width="1.5"/>
+  <text x="795" y="405" text-anchor="middle" font-size="14" font-weight="700" fill="#4B1F80">Route Report</text>
+  <text x="795" y="424" text-anchor="middle" font-size="11" fill="#4B1F80">Cheapest / Fastest Route • Total Cost</text>
+  <text x="795" y="440" text-anchor="middle" font-size="11" fill="#4B1F80">Total Duration • Path Sequence</text>
+
+  <!-- Legend -->
+  <g font-size="11" fill="#4A5A7A">
+    <rect x="30" y="260" width="14" height="14" fill="url(#boxGrad)" stroke="#3B5BA5"/>
+    <text x="50" y="271">Data / Graph Pipeline</text>
+
+    <rect x="30" y="285" width="14" height="14" fill="#FFE9CC" stroke="#C97A2B"/>
+    <text x="50" y="296">Core Algorithm</text>
+
+    <rect x="30" y="310" width="14" height="14" fill="#DFF3E3" stroke="#2E8B4F"/>
+    <text x="50" y="321">User Interface</text>
+
+    <rect x="30" y="335" width="14" height="14" fill="#F4E9FF" stroke="#7C3FC9"/>
+    <text x="50" y="346">Final Output</text>
+  </g>
+</svg>
