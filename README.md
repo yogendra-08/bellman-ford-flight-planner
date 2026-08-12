@@ -101,7 +101,7 @@ You'll be prompted to enter a source and destination airport (IATA codes). The s
 
 ### Demo
 
-![Bellman-Ford Flight Planner demo](output/demo/route-demo.png)
+![Bellman-Ford Flight Planner demo](https://github.com/yogendra-08/bellman-ford-flight-planner/blob/main/docs/route-demo.png)
 
 ### Example
 
