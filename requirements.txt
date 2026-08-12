@@ -1,0 +1,10 @@
+pandas
+numpy
+tabulate
+
+
+# pandas	Reading and processing the CSV dataset
+# numpy	Numerical operations (durations, price calculations)
+# tabulate	Clean CLI table output for routes (optional but recommended)
+
+# python -m venv venv && venv\Scripts\activate && pip install -r requirements.txt
