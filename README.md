@@ -99,6 +99,10 @@ You'll be prompted to enter a source and destination airport (IATA codes). The s
 
 **BOM** (Mumbai) · **DEL** (Delhi) · **BLR** (Bangalore) · **HYD** (Hyderabad) · **CCU** (Kolkata) · **MAA** (Chennai)
 
+### Demo
+
+![Bellman-Ford Flight Planner demo](output/demo/route-demo.png)
+
 ### Example
 
 ```
